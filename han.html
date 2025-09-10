@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공간에 이야기를 입히다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset 및 기본 스타일 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 새로운 상단바 스타일 */
+        .top-nav {
+            background-color: #0D1943;
+            color: #fff;
+            padding: 10px 0;
+        }
+
+        .top-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .top-nav .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .top-nav .nav-left .logo {
+            font-size: 1.2em; /* 로고 글자 크기 조정 */
+            font-weight: 700;
+            margin-right: -10px; /* 글자를 앞으로 당겨줌 */
+        }
+        
+        .top-nav .nav-left .logo img {
+            display: none; /* 기존 이미지 로고 숨기기 */
+        }
+
+        .top-nav .nav-left ul {
+            list-style: none;
+            display: flex;
+            gap: 15px; /* 메뉴 간격을 줄여 한 줄에 맞춤 */
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .top-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .top-nav .nav-right .search-icon {
+            font-size: 1.2em;
+        }
+        
+        .top-nav a {
+            color: #fff;
+            white-space: nowrap; /* 메뉴 항목이 줄바꿈되지 않도록 설정 */
+        }
+        
+        /* 기사 본문 스타일 */
+        main {
+            padding: 40px 0;
+        }
+
+        .article-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-name {
+            color: #003a89;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .article-info {
+            font-size: 14px;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        .article-info span {
+            margin-right: 15px;
+        }
+
+        .article-body h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+        }
+
+        .article-body p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .article-body strong {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .sources {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .sources h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .sources ul {
+            list-style: none;
+        }
+
+        .sources li {
+            margin-bottom: 5px;
+        }
+
+        /* 푸터 스타일 */
+        footer {
+            background-color: #f0f0f0;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 40px;
+        }
+
+        /* 이미지 업로드 버튼 스타일 */
+        #image-upload-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* 업로드된 이미지 스타일 */
+        #image-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="container">
+                <div class="nav-left">
+                    <h1 class="logo">
+                        <a href="#">한경</a>
+                    </h1>
+                    <ul>
+                        <li><a href="#">한경프리미엄</a></li>
+                        <li><a href="#">한경글로벌마켓</a></li>
+                        <li><a href="#">전국노미</a></li>
+                        <li><a href="#">오피니언</a></li>
+                        <li><a href="#">경제</a></li>
+                        <li><a href="#">금융</a></li>
+                        <li><a href="#">산업</a></li>
+                        <li><a href="#">유통</a></li>
+                        <li><a href="#">테크</a></li>
+                        <li><a href="#">국제</a></li>
+                        <li><a href="#">프리미엄</a></li>
+                        <li><a href="#">더보기<span style="font-size: 0.8em; margin-left: 5px;">&#x25BC;</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <a href="#" class="search-icon">🔍</a>
+                    <a href="#">로그인</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <article class="article-detail">
+                <div class="article-header">
+                    <p class="section-name">IT·과학</p>
+                    <h2 class="title">공간에 이야기를 입히다</h2>
+                    <p class="subtitle">미래의 직업, 공간 회상 디자이너<br>VR·AR과 AI, 인간의 감각을 결합해 치유·브랜딩·관광을 잇는 경험 산업의 새 직업</p>
+                    <div class="article-info">
+                        <span class="author">한경닷컴 백승호 기자</span>
+                        <span class="date">2025.09.10 11:04</span>
+                    </div>
+                </div>
+                
+                <div class="article-body">
+                    <p>서울 도심의 아파트 한 켠. 문을 열자 낯선데 익숙한 풍경이 펼쳐진다. 좁은 골목길 특유의 흙냄새, 낡은 창틀 사이로 스며드는 노란 빛, 오래된 라디오에서 흘러나오는 1980년대 가요는 마치 과거로 순간 이동한 듯한 착각에 빠지게 만든다. 이 모든 것을 기획하고 구현한 이는 건축가도, 단순 인테리어 디자이너도 아니다. 바로 <strong>“공간 회상 디자이너(Nostalgist)”</strong>, 미래 사회에서 각광받을 새로운 직업군이다.</p>
+                    <p>공간 회상 디자이너는 단순히 방을 꾸미는 사람이 아니다. 그는 인간의 기억과 감정을 설계하고, 그것을 공간에서 풀어낸다. 치매 환자에게는 젊은 시절의 골목길을, 번아웃 직장인에게는 평생 꿈꿔온 휴양지를 구현해 준다. 단순히 비슷한 분위기를 흉내내는 수준이 아니라, 기억 속 감정까지 불러일으키는 몰입형 체험을 만드는 것이 목표다.</p>
+                    <h3>기억을 현실로 만드는 과정</h3>
+                    <p>이 직업의 핵심은 고객의 기억을 하나의 설계도로 바꾸는 것이다. 첫 단계는 <strong>‘기억 인터뷰’</strong>다. 고객과 깊은 대화를 나누며 가장 강렬했던 순간과 장소, 그때의 감정을 끌어낸다. “어릴 적 여름날, 시골집 마당에서 들었던 풀벌레 소리”처럼 디테일한 단서들이 곧 디자인의 출발점이 된다.</p>
+                    
+                    <button id="image-upload-button">이미지 삽입</button>
+                    <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+                    <div id="image-container"></div>
+                    
+                    <p>이후에는 자료 수집이 이어진다. 가족 사진, 옛날 가구, 지역 기록, 심지어 고객이 쓴 일기까지 참고 자료가 된다. AI 도구는 빛의 색감, 소리, 향기를 복원해 현실화할 수 있도록 돕는다. 이렇게 모은 자료를 바탕으로 디자이너는 무드보드와 시뮬레이션을 제작한다. VR·AR 기술을 통해 고객은 미리 공간을 체험하고, 세부적인 피드백을 제공한다.</p>
+                    <p>마지막 단계는 실제 공간 설계와 시공이다. 가상으로 구현된 요소를 물리적 공간에 반영하고, 필요하다면 메타버스와 연동해 디지털 환경과 실물이 동시에 작동하도록 만든다. 최종적으로 고객은 완성된 공간에 들어가 경험을 하고, 부족하거나 과장된 부분을 수정해 나가며 진정한 ‘기억의 공간’을 완성한다.</p>
+                    <h3>감각을 입힌 기술, 기술을 살리는 감각</h3>
+                    <p>공간 디자이너에게 VR·AR과 인공지능은 세부 구현 과정을 보완해 주는 토대가 된다. 빛의 색감이나 소리, 향기처럼 기술이 재현할 수 있는 영역은 방대하다. 하지만 햇살이 창가로 스며들 때의 따스함, 장판 위를 맨발로 걸을 때의 질감, 골목길에서 불어오는 바람의 결처럼 섬세한 감각은 인간 디자이너의 몫이다. 공간 회상 디자이너는 기술과 감각을 조화시켜 기계가 완벽히 흉내 낼 수 없는 경험을 완성한다. 이들의 작업은 단순히 과거를 재현하는 것을 넘어, 인간이 체험하는 <strong>‘삶의 온도’</strong>를 공간에 새겨 넣는 일이다.</p>
+                    <h3>공간이 열어가는 치유와 경험 산업</h3>
+                    <p>이 직업의 활용 범위는 놀라울 정도로 넓다. 의료 분야에서는 치매 환자의 회상 치료실을 설계해 정서적 안정을 돕고, 복지 시설에서는 과거의 마을 풍경을 재현해 노인들의 삶의 질을 높인다. 산업 분야에서는 브랜드의 정체성을 공간으로 풀어내 사용자가 “스토리 속에 들어온 듯한 경험”을 하도록 한다. 관광과 호스피탈리티에서는 콘셉트룸과 테마파크가 대표적인 적용사례가 될 것이다. 심지어 개인 주거 공간에서도 “첫 신혼집 무드”나 “여행지에서 묵었던 호텔방” 같은 맞춤형 회상 공간을 구현할 수 있다.</p>
+                    <h3>미래 사회가 주목하는 공간 회상 디자이너</h3>
+                    <p>AI가 변호사, 회계사, 기자의 역할까지 대체하는 시대에, 공간 회상 디자이너는 오히려 존재감을 발한다. 기계가 따라올 수 없는 감각과 순간적 판단, 인간의 섬세함이 핵심 역량이기 때문이다. 건축·인테리어 지식, 심리학적 이해, 디지털 기술 활용 능력, 예술적 감각을 두루 갖춘 전문가가 필요하다. 향후 10~20년 안에 이 직업이 노인 복지, 헬스케어, 브랜딩, 관광 산업에서 중요한 축을 차지할 것으로 전망된다. 또한 메타버스 건축가, 디지털 휴먼 디자이너와 함께 경험 산업의 3대 직업군으로 성장할 가능성이 높다.</p>
+                    <p>공간 회상 디자이너는 단순한 추억 복원가가 아니다. 그는 삶의 순간을 큐레이션하고, 내면의 감정을 감각적으로 입히는 창작자다. “오늘은 어떤 공간에서 하루를 보내고 싶으신가요?”라는 질문이 자연스러운 시대가 오고 있다. 그 답을 현실로 바꾸는 사람들이 바로 공간 회상 디자이너다.</p>
+                    
+                    <div class="sources">
+                        <h4>출처</h4>
+                        <ul>
+                            <li>Theimmersivelab, 「The Future of Hotel Retail: Elevating Guest Experiences Beyond the Room (2024), https://theimmersivelab.com/2024/08/the-future-of-hotel-retail-elevating-guest-experiences-beyond-the-room/?utm_source=chatgpt.com</li>
+                            <li>National Library of Medicine, 「The Dementia Village: Between Community and Society」(2017), https://www.ncbi.nlm.nih.gov/books/NBK543750/?utm_source=chatgpt.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 한국경제신문. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM 요소 가져오기
+        const uploadButton = document.getElementById('image-upload-button');
+        const fileInput = document.getElementById('image-file-input');
+        const imageContainer = document.getElementById('image-container');
+
+        // '이미지 삽입' 버튼 클릭 이벤트 리스너
+        uploadButton.addEventListener('click', () => {
+            // 숨겨진 파일 입력 필드 클릭
+            fileInput.click();
+        });
+
+        // 파일 입력 필드 변경 이벤트 리스너
+        fileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                // FileReader 객체 생성
+                const reader = new FileReader();
+
+                // 파일 읽기가 완료되면 실행될 함수
+                reader.onload = (e) => {
+                    // 새로운 이미지 요소 생성
+                    const img = document.createElement('img');
+                    // 이미지 소스를 읽어들인 파일의 데이터 URL로 설정
+                    img.src = e.target.result;
+                    // 이미지 컨테이너에 이미지 추가
+                    imageContainer.appendChild(img);
+                    // 이미지 삽입 버튼 숨기기
+                    uploadButton.style.display = 'none';
+                };
+                // 파일을 데이터 URL로 읽기
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
